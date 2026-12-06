@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Kamau Shop Kenya – sneakers, streetwear, clothes and accessories. Browse the collection and order through WhatsApp.">
+<title>Kamau Shop | Sneakers & Streetwear in Kenya</title>
+<style>
+:root{--orange:#f39a24;--ink:#171717;--muted:#70747a;--line:#e9e9e9;--soft:#f6f6f4;--green:#16834a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topline{background:#171717;color:#f3f3f3;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:.7px}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.head{max-width:1240px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--orange)}
+.search{flex:1;display:flex;background:#f4f4f4;border-radius:28px;overflow:hidden;border:1px solid #eee}
+.search input{border:0;background:transparent;padding:13px 17px;outline:none;width:100%;min-width:0}.search button{border:0;background:var(--orange);font-weight:bold;padding:0 22px;cursor:pointer}
+.pill{border:1px solid var(--line);border-radius:25px;background:#fff;padding:11px 15px;cursor:pointer;font-weight:700;white-space:nowrap}.pill strong{background:var(--orange);color:#111;border-radius:50%;padding:3px 7px;margin-left:4px}
+nav{max-width:1240px;margin:auto;padding:0 22px 13px;display:flex;gap:26px;font-size:13px;color:#444;overflow:auto;white-space:nowrap}nav a:hover{color:#d97706}
+main{max-width:1240px;margin:24px auto;padding:0 22px}
+.hero{background:#171717;color:white;border-radius:18px;min-height:315px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.hero-copy{padding:42px 45px;align-self:center}.eyebrow{color:#ffb34c;font-weight:800;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.02;margin:13px 0}.hero p{color:#ccc;max-width:450px;line-height:1.65;font-size:15px}
+.cta{display:inline-block;background:var(--orange);padding:13px 21px;border-radius:25px;font-weight:800;margin-top:12px;color:#171717}
+.hero-photo{min-height:315px;background:linear-gradient(90deg,#171717 0%,transparent 25%),url('assets/tn-collection.jfif') center 43%/cover}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.trust div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;font-weight:700}.trust small{display:block;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.4}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}.section-head h2{margin:0;font-size:26px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:20px;cursor:pointer;font-size:13px}.filter.active{background:#171717;color:#fff;border-color:#171717}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.18s;min-width:0}.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #00000010}
+.product-img{height:230px;background:#f3f3f3;position:relative}.product-img img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:11px;left:11px;background:#fff;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800}
+.card-body{padding:13px}.card h3{font-size:15px;margin:0 0 7px;line-height:1.35}.sub{font-size:12px;color:var(--muted);min-height:34px;line-height:1.45}.price{font-size:14px;font-weight:800;margin:10px 0 12px;color:#333}.price small{font-size:11px;color:var(--muted);font-weight:400}
+.add{width:100%;border:0;border-radius:8px;background:#171717;color:#fff;padding:11px;font-weight:800;cursor:pointer}.add:hover{background:var(--orange);color:#111}
+.coming{margin-top:30px;background:var(--soft);border-radius:14px;padding:22px}.coming h3{margin:0 0 7px}.coming p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+footer{margin-top:45px;background:#171717;color:#eee;padding:32px 22px}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#aaa;line-height:1.6}
+.overlay{position:fixed;inset:0;background:#0009;z-index:30;display:none;justify-content:flex-end}.overlay.show{display:flex}
+.drawer{width:min(510px,100%);height:100%;background:#fff;padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{margin:0}.close{border:0;background:#eee;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.cart-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}.cart-row img{width:76px;height:76px;object-fit:cover;border-radius:8px}.cart-row h4{margin:0 0 5px;font-size:14px}.cart-row small{color:var(--muted)}
+.cart-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cart-options label{font-size:11px;color:#555}.cart-options select{display:block;margin-top:3px;padding:6px;border:1px solid #ddd;border-radius:6px;max-width:120px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer}.remove{border:0;background:none;color:#b33;font-size:12px;cursor:pointer;margin-top:7px}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:17px 0}.checkout{border-top:1px solid var(--line);padding-top:16px}.checkout h3{margin:4px 0 13px}
+.field{margin-bottom:11px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:11px;outline:none;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.whatsapp{width:100%;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:900;padding:14px;cursor:pointer}.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}.empty{text-align:center;color:var(--muted);padding:35px 10px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-photo{min-height:230px}.hero-copy{padding:34px 28px}}
+@media(max-width:650px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:185px}.head{padding:12px;gap:10px;flex-wrap:wrap}.logo{font-size:21px}.search{order:3;flex-basis:100%}.header-actions{margin-left:auto}nav{padding:0 13px 12px;gap:20px}main{padding:0 13px;margin-top:14px}.hero-copy{padding:28px 20px}.hero-photo{min-height:190px}.trust{grid-template-columns:1fr}.card-body{padding:10px}.card h3{font-size:13px}.section-head h2{font-size:22px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline">KAMAU SHOP · SNEAKERS & STREETWEAR · KENYA</div>
+<header>
+ <div class="head">
+  <a class="logo" href="#">KAMAU<span>SHOP.</span></a>
+  <div class="search"><input id="searchInput" type="search" placeholder="Search sneakers, hoodies, T-shirts..."><button type="button" onclick="renderProducts()">Search</button></div>
+  <div class="header-actions"><button class="pill" type="button" onclick="openCart()">Cart <strong id="cartCount">0</strong></button></div>
+ </div>
+ <nav><a href="#shop" onclick="setFilter('All')">All products</a><a href="#shop" onclick="setFilter('Sneakers')">Sneakers</a><a href="#shop" onclick="setFilter('Clothing')">Clothing</a><a href="#shop" onclick="setFilter('Accessories')">Accessories</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">FRESH STREETWEAR · KENYA</div><h1>Wear your<br>own style.</h1><p>Discover sneakers, graphic tees, hoodies and streetwear essentials. Browse the collection and send your order directly to Kamau Shop on WhatsApp.</p><a class="cta" href="#shop">SHOP THE COLLECTION&nbsp; →</a></div>
+  <div class="hero-photo" role="img" aria-label="Sneaker collection photo supplied for Kamau Shop"></div>
+ </section>
+ <section class="trust">
+  <div>📦 Delivery across Kenya<small>Delivery location and fee are confirmed before dispatch.</small></div>
+  <div>💬 WhatsApp order support<small>Review your order with the seller before payment.</small></div>
+  <div>👟 Choose your size<small>Select a size for each item; confirm stock with us.</small></div>
+ </section>
+ <section id="shop">
+  <div class="section-head"><div><h2>Shop the collection</h2><p>Product photos supplied for Kamau Shop · Prices confirmed on WhatsApp</p></div></div>
+  <div class="filters">
+   <button class="filter active" type="button" onclick="setFilter('All',this)">All products</button>
+   <button class="filter" type="button" onclick="setFilter('Sneakers',this)">Sneakers</button>
+   <button class="filter" type="button" onclick="setFilter('Clothing',this)">Clothing</button>
+   <button class="filter" type="button" onclick="setFilter('Accessories',this)">Accessories</button>
+  </div>
+  <div class="products" id="productGrid"></div>
+ </section>
+ <section class="coming"><h3>Need a different size or colour?</h3><p>Add the item to your cart and include your preferred size, colour and any extra notes. We will confirm availability, final prices and delivery charges with you on WhatsApp before you pay.</p></section>
+</main>
+<footer><div class="foot"><div><div class="logo">KAMAU<span>SHOP.</span></div><small>Sneakers, clothes and streetwear in Kenya.</small></div><div><b>Order with confidence</b><br><small>Your WhatsApp message is a request, not a confirmed order. Kamau Shop will reply to confirm stock, total cost, delivery and payment instructions.</small></div><div><small>© <span id="year"></span> Kamau Shop.</small></div></div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+ <aside class="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h2>Your cart</h2><button class="close" type="button" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+  <div id="cartItems"></div>
+  <div id="cartSummary" style="display:none">
+   <div class="total"><span>Items subtotal</span><span id="subtotal">Price to confirm</span></div>
+   <div class="checkout">
+    <h3>Delivery & contact details</h3>
+    <form id="orderForm">
+     <div class="field"><label for="customerName">Full name *</label><input id="customerName" required autocomplete="name" placeholder="Your full name"></div>
+     <div class="two">
+      <div class="field"><label for="phone">Phone number *</label><input id="phone" required type="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
+      <div class="field"><label for="county">County *</label><input id="county" required placeholder="e.g. Nakuru"></div>
+     </div>
+     <div class="field"><label for="town">Town / area *</label><input id="town" required placeholder="e.g. Nakuru Town"></div>
+     <div class="field"><label for="address">Estate, street, building / house *</label><input id="address" required placeholder="Where should we deliver?"></div>
+     <div class="field"><label for="landmark">Nearby landmark (optional)</label><input id="landmark" placeholder="A nearby shop, school or landmark"></div>
+     <div class="field"><label for="delivery">Delivery preference *</label><select id="delivery" required><option value="">Choose delivery option</option><option>Courier / parcel delivery</option><option>Meet-up / collection (if available)</option><option>Discuss delivery with seller</option></select></div>
+     <div class="field"><label for="payment">Preferred payment method *</label><select id="payment" required><option value="">Choose payment method</option><option>M-Pesa (wait for seller to confirm payment details)</option><option>Cash on delivery (if available)</option><option>Discuss with seller</option></select></div>
+     <div class="field"><label for="extra">Extra order notes (optional)</label><textarea id="extra" rows="2" placeholder="Colour preference, delivery instructions or questions"></textarea></div>
+     <button class="whatsapp" type="submit">SEND ORDER ON WHATSAPP ↗</button>
+     <p class="note">WhatsApp opens with your order details prepared. Review the message and press Send. Your order is not confirmed until Kamau Shop replies. The seller will confirm stock, prices, delivery fee and payment instructions. Do not send money until you have verified the seller and received confirmed details.</p>
+    </form>
+   </div>
+  </div>
+ </aside>
+</div>
+<script>
+const WHATSAPP_NUMBER = "2547XXXXXXXX"; // Replace with your real WhatsApp number: country code 254 + number, digits only.
+const products = [{"id":"tn-collection","name":"TN Sneakers – Colour Collection","category":"Sneakers","image":"assets/tn-collection.jfif","description":"Multiple colours shown. Ask us to confirm your preferred colour and size.","sizes":["39","40","41","42","43","44","45"],"price":null},{"id":"red-black-tn","name":"Red & Black TN Sneakers","category":"Sneakers","image":"assets/red-black-tn.jfif","description":"Red and black colourway. Confirm size availability.","sizes":["39","40","41","42","43","44","45"],"price":null},{"id":"blue-sneakers","name":"Blue Street Sneakers","category":"Sneakers","image":"assets/blue-sneakers.jfif","description":"Blue streetwear sneaker style. Confirm size availability.","sizes":["39","40","41","42","43","44","45"],"price":null},{"id":"white-sneakers","name":"White Sneakers","category":"Sneakers","image":"assets/white-sneakers.jfif","description":"Clean white sneaker style. Confirm size availability.","sizes":["39","40","41","42","43","44","45"],"price":null},{"id":"black-white-sneakers","name":"Black & White Sneakers","category":"Sneakers","image":"assets/black-white-sneakers.jfif","description":"Black and white sneaker style. Confirm size availability.","sizes":["39","40","41","42","43","44","45"],"price":null},{"id":"cargo-pants-white","name":"White Cargo Trousers","category":"Clothing","image":"assets/cargo-pants-white.jfif","description":"Utility cargo trousers. Confirm waist and fit availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"black-graphic-jeans","name":"Black Graphic Jeans","category":"Clothing","image":"assets/black-graphic-jeans.jfif","description":"Graphic streetwear jeans. Confirm waist and fit availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"hoodie-yellow","name":"Yellow Graphic Hoodie","category":"Clothing","image":"assets/hoodie-yellow.jfif","description":"Yellow graphic hoodie. Confirm size availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"hoodie-burgundy","name":"Burgundy Graphic Hoodie","category":"Clothing","image":"assets/hoodie-burgundy.jfif","description":"Burgundy graphic hoodie. Confirm size availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"tracksuit-mortal-kombat","name":"Black & Yellow Tracksuit","category":"Clothing","image":"assets/tracksuit-mortal-kombat.jfif","description":"Two-piece streetwear tracksuit. Confirm size availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"spider-tracksuit","name":"Spider Graphic Tracksuit","category":"Clothing","image":"assets/spider-tracksuit.jfif","description":"Graphic two-piece tracksuit. Confirm size availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"graphic-shirt","name":"Graphic T-shirt","category":"Clothing","image":"assets/graphic-shirt.jfif","description":"Graphic streetwear tee. Confirm size availability.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"graphic-tees-cross","name":"Cross Graphic T-shirt","category":"Clothing","image":"assets/graphic-tees-cross.jfif","description":"Graphic tee shown in multiple colours. Confirm colour and size.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"graphic-tees-flower","name":"Flower Graphic T-shirt","category":"Clothing","image":"assets/graphic-tees-flower.jfif","description":"Graphic tee shown in multiple colours. Confirm colour and size.","sizes":["S","M","L","XL","XXL"],"price":null},{"id":"beanie-white","name":"White Beanie","category":"Accessories","image":"assets/beanie-white.jfif","description":"Ribbed beanie. Confirm availability.","sizes":["One size"],"price":null},{"id":"beanies-team","name":"Team Beanies Collection","category":"Accessories","image":"assets/beanies-team.jfif","description":"Embroidered beanie styles. Ask us which designs are available.","sizes":["One size"],"price":null},{"id":"stud-belt","name":"Studded Belt Collection","category":"Accessories","image":"assets/stud-belt.jfif","description":"Studded belts in different colours. Confirm colour and availability.","sizes":["One size"],"price":null}];
+let cart=[]; let activeFilter="All";
+const money=n=>"KSh "+Number(n).toLocaleString("en-KE");
+function renderProducts(){
+ const term=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+ const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(p.name+" "+p.description+" "+p.category).toLowerCase().includes(term));
+ document.getElementById("productGrid").innerHTML=list.map(p=>`
+ <article class="card">
+  <div class="product-img"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.category.toUpperCase()}</span></div>
+  <div class="card-body"><h3>${p.name}</h3><div class="sub">${p.description}</div>
+  <div class="price">Price confirmed on WhatsApp <small>· KSh</small></div>
+  <button class="add" type="button" onclick="addToCart('${p.id}')">ADD TO CART</button></div>
+ </article>`).join("")||'<p>No products match your search.</p>';
+}
+function setFilter(filter,btn){activeFilter=filter;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");else [...document.querySelectorAll(".filter")].find(x=>x.textContent.toLowerCase().includes(filter.toLowerCase()))?.classList.add("active");renderProducts()}
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+function addToCart(id){const p=products.find(x=>x.id===id);const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1,size:p.sizes[0],colour:"As pictured"});updateCart();openCart()}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ const box=document.getElementById("cartItems"),summary=document.getElementById("cartSummary");
+ if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.<br><br>Explore the collection and add an item.</div>';summary.style.display="none";return}
+ summary.style.display="block";
+ box.innerHTML=cart.map(item=>{const p=products.find(x=>x.id===item.id);return `<div class="cart-row"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><small>Price to confirm with seller</small><div class="cart-options"><label>Size<select onchange="setOption('${p.id}','size',this.value)">${p.sizes.map(s=>`<option ${s===item.size?"selected":""}>${s}</option>`).join("")}</select></label><label>Colour / variant<input aria-label="Colour or variant" value="${escapeAttr(item.colour)}" placeholder="e.g. Black" onchange="setOption('${p.id}','colour',this.value)" style="display:block;margin-top:3px;padding:6px;border:1px solid #ddd;border-radius:6px;width:120px"></label></div><div class="qty"><button type="button" onclick="changeQty('${p.id}',-1)">−</button>${item.qty}<button type="button" onclick="changeQty('${p.id}',1)">+</button></div><button class="remove" type="button" onclick="removeItem('${p.id}')">Remove</button></div></div>`}).join("");
+ document.getElementById("subtotal").textContent="Price to confirm";
+}
+function escapeAttr(s){return String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function setOption(id,key,value){const item=cart.find(x=>x.id===id);if(item)item[key]=value}
+function changeQty(id,n){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=n;if(item.qty<1)cart=cart.filter(x=>x.id!==id);updateCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");document.body.style.overflow="hidden"}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show");document.body.style.overflow=""}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!cart.length)return;
+ if(WHATSAPP_NUMBER==="2547XXXXXXXX"){alert("Please set Kamau Shop's WhatsApp number in index.html first. Search for WHATSAPP_NUMBER.");return}
+ const v=id=>document.getElementById(id).value.trim();
+ const lines=cart.map(item=>{const p=products.find(x=>x.id===item.id);return `• ${p.name}\n  Size: ${item.size}\n  Colour / variant: ${item.colour}\n  Quantity: ${item.qty}\n  Price: To be confirmed`});
+ const msg=`Hello Kamau Shop! I would like to request an order.\n\nITEMS\n${lines.join("\n")}\n\nCUSTOMER DETAILS\nName: ${v("customerName")}\nPhone: ${v("phone")}\nCounty: ${v("county")}\nTown / area: ${v("town")}\nDelivery address: ${v("address")}\nLandmark: ${v("landmark")||"Not provided"}\nDelivery preference: ${v("delivery")}\nPayment preference: ${v("payment")}\nExtra notes: ${v("extra")||"None"}\n\nPlease confirm availability, item prices, delivery fee, final total and safe payment instructions before I pay.`;
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);window.open(url,"_blank","noopener");
+});
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
