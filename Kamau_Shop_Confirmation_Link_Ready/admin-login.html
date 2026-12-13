@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><title>Kamau Shop | Owner Sign In</title><link rel="stylesheet" href="styles.css">
+<style>
+.owner-login-wrap{min-height:calc(100vh - 42px);display:grid;place-items:center;padding:28px 16px;background:radial-gradient(circle at 50% 15%,#34302e,#171717 65%)}
+.owner-login{width:min(440px,100%);background:#fff;border-radius:18px;padding:32px;box-shadow:0 25px 70px #0005}
+.owner-brand{display:flex;align-items:center;gap:12px;font-weight:950;font-size:21px}.owner-brand>span{width:42px;height:42px;border-radius:12px;background:#f36b2b;color:#fff;display:grid;place-items:center;font-size:23px}
+.owner-brand b{color:#f36b2b}.owner-brand small{display:block;font-size:8px;letter-spacing:2px;color:#888;margin-top:3px}
+.owner-kicker{margin:30px 0 7px;color:#f36b2b;font-size:10px;letter-spacing:2px;font-weight:950}.owner-login h1{font-size:29px;margin:0 0 8px}.owner-login .sub{font-size:13px;color:#777;line-height:1.6;margin-bottom:24px}
+.owner-login label{display:block;font-size:12px;font-weight:800;margin:14px 0 6px}.owner-login input{box-sizing:border-box;width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font:inherit}.owner-submit{width:100%;border:0;border-radius:8px;background:#f36b2b;color:#fff;padding:14px;font-weight:900;margin-top:20px;cursor:pointer}.owner-submit:disabled{opacity:.6}.owner-msg{font-size:12px;min-height:18px;margin:12px 0;color:#b42318}.owner-msg.ok{color:#168b4c}.owner-bottom{border-top:1px solid #eee;margin-top:24px;padding-top:17px;text-align:center;font-size:11px;color:#888}.owner-bottom a{color:#555}
+</style></head>
+<body class="admin-body"><div class="topline">KAMAU SHOP <span>PRIVATE OWNER ACCESS</span><span>ADMIN ONLY</span></div>
+<main class="owner-login-wrap"><section class="owner-login">
+<div class="owner-brand"><span>K</span><div>KAMAU <b>SHOP</b><small>SHOP SMART, LIVE BETTER</small></div></div>
+<p class="owner-kicker">PRIVATE CONTROL CENTRE</p><h1>Owner sign in</h1><p class="sub">This login is only for the authorised Kamau Shop owner. Customer accounts cannot enter the admin dashboard.</p>
+<form id="ownerForm"><label for="ownerEmail">Owner email</label><input id="ownerEmail" type="email" autocomplete="username" required placeholder="Owner email address"><label for="ownerPassword">Password</label><input id="ownerPassword" type="password" autocomplete="current-password" required placeholder="Your password"><button class="owner-submit" id="ownerSubmit" type="submit">Sign in securely</button></form>
+<p id="ownerMessage" class="owner-msg" role="status"></p><div class="owner-bottom"><a href="index.html">Back to customer website</a><br><br>Never share your owner password or verification codes.</div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(async()=>{
+ const cfg=window.KAMAU_SUPABASE_CONFIG||{},msg=document.getElementById('ownerMessage'),form=document.getElementById('ownerForm'),btn=document.getElementById('ownerSubmit');
+ if(!cfg.url||!cfg.anonKey||!window.supabase){msg.textContent='Secure login is not configured. Please contact the site owner.';btn.disabled=true;return}
+ const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();btn.disabled=true;btn.textContent='Checking access…';msg.textContent='';msg.className='owner-msg';
+  try{
+   const email=document.getElementById('ownerEmail').value.trim(),password=document.getElementById('ownerPassword').value;
+   const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
+   const {data:profile,error:profileError}=await sb.from('profiles').select('role,account_status').eq('id',data.user.id).single();
+   if(profileError)throw profileError;
+   if(profile.role!=='admin'||profile.account_status!=='active'){await sb.auth.signOut();throw new Error('Access denied. This account is not an authorised active administrator.')}
+   msg.textContent='Access approved. Opening your dashboard…';msg.className='owner-msg ok';location.href='admin.html';
+  }catch(err){msg.textContent=err.message||'Unable to sign in.';btn.disabled=false;btn.textContent='Sign in securely'}
+ });
+})();
+</script></body></html>
